@@ -243,7 +243,7 @@ with tab3:
                         gap_data.append({"Skill": g, "Type": "Framework Gap"})
                     
                     if gap_data:
-                         st.dataframe(pd.DataFrame(gap_data), use_container_width=True, hide_index=True)
+                         st.dataframe(pd.DataFrame(gap_data), width='stretch', hide_index=True)
                     else:
                          st.success("No semantic gaps detected!")
         
@@ -277,7 +277,7 @@ with tab3:
                     return color
 
                 df_si = pd.DataFrame(si_data)
-                st.dataframe(df_si.style.map(highlight_risk, subset=['Risk']), use_container_width=True, hide_index=True)
+                st.dataframe(df_si.style.map(highlight_risk, subset=['Risk']), width='stretch', hide_index=True)
             else:
                 st.info("No strategic gaps to resolve (perfect match or no required skills).")
             st.divider()
