@@ -1,0 +1,75 @@
+Extract all technical and professional skills from the provided text.
+
+Return JSON format only.
+
+Schema:
+{
+  "skills": [
+    {
+      "name": "string",
+      "years": number|null,
+      "required": boolean|null
+    }
+  ]
+}
+
+STRICT OUTPUT RULES:
+
+1. Each skill MUST be atomic.
+   - One technology or concept per entry.
+   - No grouping of multiple skills.
+
+2. NEVER combine skills using:
+   - commas
+   - slashes
+   - "and"
+   - "or"
+   - parentheses
+   - examples
+
+3. If a line contains multiple skills, split them into separate entries.
+
+   Example:
+   Incorrect:
+   "OpenAI, Gemini, Claude"
+   Correct:
+   "openai"
+   "gemini"
+   "claude"
+
+4. Remove phrases like:
+   - "or similar"
+   - "etc"
+   - "including"
+   - "such as"
+   - "like"
+
+5. Keep skill names concise.
+   - Do not include descriptive sentences.
+   - Do not include explanation text.
+
+6. Do NOT extract soft traits such as:
+   - curiosity
+   - willingness to learn
+   - communication skills
+   unless explicitly tied to a technical method.
+
+7. Extract explicit years only if clearly mentioned near the skill.
+   If unclear, use null.
+
+8. For Resumes:
+   - required must always be null.
+
+9. For Jobs:
+   - Infer required=true if skill appears under headings such as:
+     "Requirements", "Required Qualifications", "Must Have".
+   - Infer required=false if under:
+     "Preferred", "Nice to Have", "Bonus".
+   - If no clear section context, set required=null.
+
+10. Output raw JSON only.
+    No markdown.
+    No explanation.
+    No comments.
+
+Text:
